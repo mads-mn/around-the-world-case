@@ -46,6 +46,12 @@ ArrayList<Integer> possibleBorderAmounts = new ArrayList<Integer>();
 String search = "";
 int waterBottles;
 boolean gameActive = true;
+boolean gameWon = false;
+
+int gameScreen = 0;
+int gameOverScreen = 1;
+int gameWonScreen = 2;
+int screen = gameScreen;
 
 void setup() {
   size(900, 600);
@@ -90,14 +96,14 @@ void setup() {
 }
 
 void draw() {
-  if(waterBottles < 1){
-   gameActive = false; 
+  if (waterBottles < 1) {
+    gameActive = false;
   }
-  
-  if (gameActive == true) {
+
+  if (screen == gameScreen) {
     // Tegner alt det der ses på skærmen
     drawGameScreen();
-  } else {
+  } else if (screen == gameOverScreen) {
     image(deathScreen, 0, 0);
 
     pushStyle();
@@ -114,5 +120,8 @@ void draw() {
     textAlign(CENTER, CENTER);
     text("Klik på skærmen for at starte et nyt spil", width/2, height/2-100);
     popStyle();
+  } else if (screen == gameWonScreen) {
+    drawGameScreen();
+    text("You won!", width/2, height/2);
   }
 }
