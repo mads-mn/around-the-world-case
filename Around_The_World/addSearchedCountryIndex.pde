@@ -27,6 +27,7 @@ void addSearchedCountryIndex() {
       searchedCountryIndexes.add(i);
       waterBottles--;
       if (win()) screen = gameWonScreen;
+      return;
     }
   }
 }

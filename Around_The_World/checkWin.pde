@@ -1,5 +1,5 @@
 boolean win() {
-  int timeStamp = millis();
+  println("Start: " + frameCount);
   //Laver en ny kø
   Queue<Integer> queue = new LinkedList<Integer>();
 
@@ -11,7 +11,7 @@ boolean win() {
 
     for (int neighbor : countryInts[now]) {
       if (neighbor == goalCountry) {
-        println(millis()-timeStamp);
+        println(millis());
         return true;
       }
 
@@ -23,6 +23,7 @@ boolean win() {
     }
   }
 
-  println(millis()-timeStamp);
+  println(millis());
+  println("Slut: " + frameCount);
   return false;
 }
