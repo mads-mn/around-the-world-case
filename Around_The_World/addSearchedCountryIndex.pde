@@ -8,6 +8,10 @@ void addSearchedCountryIndex() {
     // Her tjekkes om landets navn er det samme som ordet der er skrevet i søgefeltet
     if (search.equalsIgnoreCase(countryName)) {
       search = "";
+      
+      // Funktionen afsluttes uden at gemme det søgte land, hvis der søges på start- eller mållandet
+      if (i == startCountry || i == goalCountry) return;
+      
       // I denne løkke køres igennem listen med allerede gemte lande
       for (int j = 0; j < searchedCountryIndexes.size(); j++) {
 
