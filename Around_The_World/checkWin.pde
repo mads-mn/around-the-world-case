@@ -24,5 +24,7 @@ boolean win() {
   }
 
   println(millis()-timeStamp);
+  counter++;
+  println("Hej" + counter);
   return false;
 }

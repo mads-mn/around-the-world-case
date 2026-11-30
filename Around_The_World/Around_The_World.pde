@@ -12,6 +12,7 @@ PFont deathFont;
 // Afrikas koordinater
 int x = 200;
 int y = 50;
+int counter;
 
 // Landenes ID'er og navne
 ArrayList<String> countryIDs = new ArrayList<String>();
