@@ -98,6 +98,7 @@ void setup() {
 void draw() {
   if (waterBottles < 1) {
     gameActive = false;
+    screen = gameOverScreen;
   }
 
   if (screen == gameScreen) {
