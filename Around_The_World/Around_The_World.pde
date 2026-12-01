@@ -1,11 +1,4 @@
 import java.util.*;
-import java.net.HttpURLConnection;
-import java.net.URL;
-import java.net.URLEncoder;
-import java.io.BufferedReader;
-import java.io.InputStreamReader;
-
-final String API_KEY = "5TXeHNoQY0b24TR8JQcdR2KIXO6vHwuZqUXudfg9";
 
 PImage background;
 PImage deathScreen;
