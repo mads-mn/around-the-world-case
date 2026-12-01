@@ -1,29 +1,34 @@
 boolean win() {
-  println("Start: " + frameCount);
   //Laver en ny kø
   Queue<Integer> queue = new LinkedList<Integer>();
+  ArrayList<Integer> visited = new ArrayList<Integer>();
 
+  // Tilføjer startlandet til køen og til listen med besøgte lande
   queue.add(startCountry);
+  visited.add(startCountry);
 
+  // Kører løkken indtil køen er tom
   while (!queue.isEmpty()) {
 
+    // Det sidste element tages fra køen
     int now = queue.poll();
 
+    // Checker for alle naboer
     for (int neighbor : countryInts[now]) {
+
+      // Hvis en nabo er mållandet har man vundet
       if (neighbor == goalCountry) {
-        println(millis());
         return true;
       }
 
-      for (int searched : searchedCountryIndexes) {
-        if (searched == neighbor) {
-          queue.add(searched);
-        }
+      // Hvis naboen er søgt på og ikke er besøgt endnu i BFS'en tilføjes den til køen
+      if (searchedCountryIndexes.contains(neighbor) && !visited.contains(neighbor)) {
+        queue.add(neighbor);
+        visited.add(neighbor);
       }
     }
   }
 
-  println(millis());
-  println("Slut: " + frameCount);
+  // Hvis køen er tømt og mållandet ikke er fundet, har man ikke vundet endnu
   return false;
 }
