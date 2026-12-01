@@ -14,10 +14,10 @@ void drawGameScreen() {
   }
   if (waterBottles > 5) {
     for (int i = 0; i < waterBottles - 5; i++) {
-    drawWaterBottle((width - 220) + i*35, 147, 25, 50);
+      drawWaterBottle((width - 220) + i*35, 147, 25, 50);
+    }
   }
-  }
-  
+
 
   //Tegner startland og målland
   stroke(0);
@@ -130,4 +130,17 @@ void drawGameOverScreen() {
   textAlign(CENTER, CENTER);
   text("Klik på skærmen for at starte et nyt spil", width/2, height/2-100);
   popStyle();
+}
+
+void drawGameWonScreen() {
+  gameActive = false;
+  drawGameScreen();
+  drawPergament(width-250, 480, 230, 90);
+  fill(0);
+  text("You won!", width-230, height-95);
+  text("Fun fact:" + countries.getString(countryIDs.get(goalCountry)), width-230, height-65);
+  text("Har XXXX XXXX", width-230, height-45);
+
+  textSize(28);
+  text("Tryk på skærmen for at starte nyt spil", width/2-220, 570);
 }

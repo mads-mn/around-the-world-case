@@ -85,15 +85,11 @@ void draw() {
     gameActive = false;
     screen = gameOverScreen;
   }
-
   if (screen == gameScreen) {
-    // Tegner alt det der ses på skærmen
     drawGameScreen();
   } else if (screen == gameOverScreen) {
     drawGameOverScreen();
   } else if (screen == gameWonScreen) {
-    gameActive = false;
-    drawGameScreen();
-    text("You won!", width/2, height/2);
+    drawGameWonScreen();
   }
 }
