@@ -138,7 +138,8 @@ void drawGameWonScreen() {
   drawPergament(width-250, 480, 230, 90);
   fill(0);
   text("You won!", width-230, height-95);
-  text("Fun fact:" + countries.getString(countryIDs.get(goalCountry)), width-230, height-65);
+  requestCity(countries.getString(countryIDs.get(goalCountry)), countryIDs.get(goalCountry));
+  text("Fun fact: " + countries.getString(countryIDs.get(goalCountry)), width-230, height-65);
   text("Har XXXX XXXX", width-230, height-45);
 
   textSize(28);
