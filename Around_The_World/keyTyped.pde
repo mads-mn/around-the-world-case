@@ -19,6 +19,7 @@ void mousePressed() {
   if (!gameActive){
     image(background, 0, 0);
     gameActive = true;
+    screen = gameScreen;
     searchedCountryIndexes.clear();
     chooseCountries();
   }
