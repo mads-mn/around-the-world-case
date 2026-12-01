@@ -58,23 +58,8 @@ void setup() {
 
   deathFont = createFont("DeathRock.ttf", 40);
 
-  //Opretter svg filerne som shapes
-  background = loadImage("savannaBackground.png");
-  deathScreen = loadImage("savannaBackgroundSH.png");
-  africa = loadShape("africa.svg");
-  africaOutline = loadShape("africaOutline.svg");
-  //Resizer og skalerer shapes & images
-  background.resize(width, height);
-  deathScreen.resize(width, height);
-  africa.scale(0.5);
-  africaOutline.scale(0.5);
-  africaOutline.disableStyle();
-  loadCountryOutlines();
-
-  /* //Vælger tilfældig land som start og mål
-   startCountry = int(random(countryOutlines.length));
-   goalCountry = int(random(countryOutlines.length));
-   */
+  // Indlæser og skalerer billeder og shapes
+  loadVisuals();
 
   // Indlæs JSON
   data = loadJSONObject("africaNeighbours.json");
@@ -105,23 +90,9 @@ void draw() {
     // Tegner alt det der ses på skærmen
     drawGameScreen();
   } else if (screen == gameOverScreen) {
-    image(deathScreen, 0, 0);
-
-    pushStyle();
-    textFont(deathFont);
-    textSize(100);
-    fill(#E0E0E0);
-    textAlign(CENTER, CENTER);
-    text("Du døde af tørst", width/2, height/2-200);
-    popStyle();
-
-    pushStyle();
-    textSize(20);
-    fill(#E0E0E0);
-    textAlign(CENTER, CENTER);
-    text("Klik på skærmen for at starte et nyt spil", width/2, height/2-100);
-    popStyle();
+    drawGameOverScreen();
   } else if (screen == gameWonScreen) {
+    gameActive = false;
     drawGameScreen();
     text("You won!", width/2, height/2);
   }

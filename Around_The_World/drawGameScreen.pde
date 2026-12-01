@@ -112,3 +112,22 @@ void drawWaterBottle(float waterBottleX, float waterBottleY, float w, float h) {
 
   popMatrix();
 }
+
+void drawGameOverScreen() {
+  image(deathScreen, 0, 0);
+
+  pushStyle();
+  textFont(deathFont);
+  textSize(100);
+  fill(#E0E0E0);
+  textAlign(CENTER, CENTER);
+  text("Du døde af tørst", width/2, height/2-200);
+  popStyle();
+
+  pushStyle();
+  textSize(20);
+  fill(#E0E0E0);
+  textAlign(CENTER, CENTER);
+  text("Klik på skærmen for at starte et nyt spil", width/2, height/2-100);
+  popStyle();
+}
