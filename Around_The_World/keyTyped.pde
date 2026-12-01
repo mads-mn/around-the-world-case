@@ -10,7 +10,7 @@ void keyTyped() {
     addSearchedCountryIndex();
   }
   // Hvis der bliver trykket på noget anden end backspace og enter, tilføjes karakteren til search
-  else {
+  else if (gameActive) {
     search += key;
   }
 }
